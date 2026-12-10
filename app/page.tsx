@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo, useState } from 'react';
@@ -29,8 +30,57 @@ const initialProducts: Product[] = [
 const money = (n: number) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
 
 function Brand() {
-  return <span className="brand"><span className="brand-mark">a</span><span>amazon <b>privé</b></span></span>;
+  return (
+    <span
+      className="brand"
+      aria-label="amazon privé"
+      style={{ gap: 0 }}
+    >
+      <span
+        style={{
+          position: 'relative',
+          display: 'inline-flex',
+          alignItems: 'center',
+          paddingBottom: '10px',
+          lineHeight: 1,
+        }}
+      >
+        <span>
+          amazon <b>privé</b>
+        </span>
+        <svg
+          viewBox="0 0 68 13"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: 0,
+            bottom: '-1px',
+            width: '67px',
+            height: '12px',
+            overflow: 'visible',
+          }}
+        >
+          <path
+            d="M2 2.5 C18 12 45 12 62 2.5"
+            fill="none"
+            stroke="#b39a69"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+          />
+          <path
+            d="M55.5 2.5 L62 2.5 L59 8"
+            fill="none"
+            stroke="#b39a69"
+            strokeWidth="1.15"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+    </span>
+  );
 }
+
 function Photo({ src, alt }: { src: string; alt: string }) {
   return <img src={src} alt={alt} />;
 }
@@ -58,6 +108,7 @@ export default function Page() {
     setScreen(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
   const back = () => {
     const previous = history[history.length - 1];
     if (previous) {
@@ -68,16 +119,20 @@ export default function Page() {
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
   const home = () => {
     setHistory([]);
     setScreen('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
   const notify = (message: string) => {
     setToast(message);
     window.setTimeout(() => setToast(''), 2300);
   };
+
   const toggleProduct = (id: number) => setProducts(current => current.map(p => p.id === id ? { ...p, selected: !p.selected } : p));
+
   const send = () => {
     const text = draft.trim();
     if (!text) return;
@@ -108,7 +163,11 @@ export default function Page() {
           {screen !== 'amazon' && <button className="back-button header-back" aria-label="Go back" onClick={back}><ArrowLeft size={18} /></button>}
           <button className="amazon-switch" onClick={() => go('amazon')}><span className="switch-dot" /> Amazon <ChevronDown size={13} /></button>
         </div>
-        <button className="brand-home" aria-label="Amazon Privé home" onClick={home}><Brand /></button>
+
+        <button className="brand-home" aria-label="Amazon Privé home" onClick={home}>
+          <Brand />
+        </button>
+
         <div className="top-actions">
           <button aria-label="Search" onClick={() => go('selection')}><Search size={18} /></button>
           <button aria-label="Profile" onClick={() => go('profile')}><UserRound size={18} /></button>
