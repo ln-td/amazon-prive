@@ -4,10 +4,141 @@
 @media(max-width:760px){.topbar{height:60px;padding:0 16px}.amazon-switch{font-size:10px}.brand{font-size:15px}.top-actions{gap:6px}.top-actions button{padding:6px}.amazon-page{padding:0 16px 40px}.amazon-nav{gap:15px;overflow:hidden;white-space:nowrap;font-size:9px}.amazon-hero{grid-template-columns:1fr}.amazon-hero>div:first-child{padding:35px 25px}.amazon-hero h1{font-size:45px}.amazon-hero-image{min-height:230px}.fake-products{grid-template-columns:1fr 1fr}.fake-products>div:first-child{grid-column:span 2}.invite-page{grid-template-columns:1fr}.invite-image{min-height:260px;height:32vh}.invite-copy{padding:38px 25px 50px}.invite-copy h1{font-size:52px}.benefit-grid{gap:16px}.welcome{padding:38px 23px 30px}.welcome h1{font-size:34px}.welcome-seal{width:76px;height:76px;font-size:6px;flex-shrink:0}.welcome-seal svg{width:17px}.home-content{padding:24px 16px}.concierge-hero{grid-template-columns:1fr}.concierge-hero>div:first-child{padding:27px 24px}.concierge-hero h2{font-size:30px}.concierge-visual{min-height:180px}.occasion-grid{grid-template-columns:1fr 1fr;gap:22px 13px}.occasion-image{height:125px}.occasion-card b{font-size:15px}.lower-grid{grid-template-columns:1fr}.curated-card,.request-card{min-height:160px}.onboarding-page{padding:35px 22px}.progress-line{margin-bottom:45px}.onboarding-inner h1{font-size:38px}.choice-grid{gap:8px}.choice{font-size:10px;padding:12px 10px;min-height:60px}.chat-page{min-height:calc(100vh - 128px)}.chat-top{padding:0 14px}.human-button{font-size:9px;padding:8px}.chat-context{padding:28px 22px 12px}.chat-context h1{font-size:31px}.messages{padding:10px 22px}.message{max-width:95%}.suggestions{padding:22px}.chat-input{left:18px;right:18px}.selection-page,.checkout-page{padding:35px 17px}.page-intro h1,.checkout-head h1{font-size:48px}.proposal-meta{flex-direction:column;gap:8px}.selection-layout,.checkout-layout{grid-template-columns:1fr;gap:20px}.product-row{grid-template-columns:88px 1fr;gap:12px}.product-photo{height:100px}.product-info h3{font-size:15px}.product-info p{font-size:9px}.product-actions{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center;margin-top:-4px}.product-actions>b{font-size:14px}.product-mobile-price{display:none}.proposal-summary,.order-summary{position:static}.checkout-details{padding:20px 17px}.tracking-page,.feedback-page{padding:48px 20px}.tracking-page h1,.feedback-page h1{font-size:46px}.delivery-page{margin:16px}.delivery-photo{height:330px}.delivery-overlay{left:22px;bottom:24px}.delivery-overlay h1{font-size:48px}.delivery-copy{padding:25px 22px;display:block}.delivery-perks{margin:20px 0}.delivery-copy .btn{width:100%}.profile-page{padding:40px 18px}.profile-page h1{font-size:48px}.bottom-nav{height:65px;gap:0;justify-content:space-around}.bottom-nav button{min-width:55px}.amazon-strip{font-size:9px;gap:10px}.amazon-strip span:last-child{display:none}}
 
 
-/* Header navigation: clickable PrivÃ© home and consistent back control */
+/* Header navigation: clickable PrivÃƒÂ© home and consistent back control */
 .header-left{display:flex;align-items:center;gap:12px;min-width:0}
 .brand-home{border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:inherit}
 .brand-home:focus-visible,.header-back:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 .header-back{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--green);border:1px solid var(--line);background:transparent;flex-shrink:0}
 .header-back:hover{background:#f0eee7}
 @media(max-width:760px){.header-left{gap:5px}.header-back{width:28px;height:28px}.brand-home .brand{font-size:14px}.brand-home .brand-mark{width:23px;height:23px;font-size:19px}}
+
+/* =========================================================
+   Amazon PrivÃ© â€” Concierge chat layout fixes
+   These selectors match the class names in app/page.tsx.
+   ========================================================= */
+
+.chat-page .suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 22px 8% 16px;
+}
+
+.chat-page .suggestion-chips button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fffefa;
+  color: #5d665d;
+  font: 500 10px 'DM Sans', sans-serif;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.chat-page .suggestion-chips button:hover {
+  border-color: #b9c4b8;
+  background: #f2f4ef;
+  color: var(--green);
+}
+
+.chat-page .chat-compose {
+  position: absolute;
+  right: 8%;
+  bottom: 58px;
+  left: 8%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid #dcdacf;
+  background: #fffefa;
+}
+
+.chat-page .chat-compose input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 12px 'DM Sans', sans-serif;
+}
+
+.chat-page .chat-compose input::placeholder {
+  color: #929388;
+  opacity: 1;
+}
+
+.chat-page .chat-compose button {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.chat-page .chat-compose button:hover {
+  background: var(--green2);
+}
+
+.chat-page .proposal-link {
+  position: absolute;
+  bottom: 15px;
+  left: 8%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 84%;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: 600 10px 'DM Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat-page .proposal-link:hover {
+  color: var(--green2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .chat-page .suggestion-chips {
+    gap: 8px;
+    padding: 18px 22px 14px;
+  }
+
+  .chat-page .suggestion-chips button {
+    min-height: 34px;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .chat-page .chat-compose {
+    right: 18px;
+    bottom: 58px;
+    left: 18px;
+  }
+
+  .chat-page .proposal-link {
+    bottom: 15px;
+    left: 22px;
+    max-width: calc(100% - 44px);
+  }
+}
